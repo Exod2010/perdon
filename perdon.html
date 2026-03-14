@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+}
+#mensaje{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:70%;
+    font-size:24px;
+    line-height:1.6;
+}
+.cosa{
+    position:absolute;
+    top:-50px;
+    animation:caer linear infinite;
+    font-size:25px;
+}
+@keyframes caer{
+    0%{ transform:translateY(-50px); opacity:1; }
+    100%{ transform:translateY(110vh); opacity:0.7; }
+}
+</style>
+</head>
+<body>
+
+<div id="mensaje">
+Perdóname por mi comportamiento y por las veces en que mis palabras o mis actitudes te han hecho sentir mal.
+Sé que a veces puedo actuar de una forma fea o equivocada, y me duele mucho saber que la persona que más amo
+es a quien termino lastimando. Quiero que sepas que, pase lo que pase, mi amor por ti es real y muy grande,
+y aunque tenga defectos y errores, lo que siento por ti nunca cambia. Te amo con todo mi corazón y de verdad
+espero que puedas perdonarme y darme la oportunidad de seguir aprendiendo a ser mejor para ti.
+</div>
+
+<script>
+const emojis = ["⭐","🧸","💘"];
+function crear(){
+    const e = document.createElement("div");
+    e.className = "cosa";
+    e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDuration = (3 + Math.random()*5) + "s";
+    e.style.fontSize = (20 + Math.random()*30) + "px";
+    document.body.appendChild(e);
+    setTimeout(()=>{ e.remove(); },8000);
+}
+setInterval(crear,200);
+</script>
+
+</body>
+</html>
